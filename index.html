@@ -291,7 +291,7 @@
       <div class="fstep"><em>4</em><b>Automazioni</b><span>Email e WhatsApp da GoHighLevel dopo la prenotazione.</span></div>
       <div class="fstep"><em>5</em><b>Discovery Call</b><span>30 minuti di valutazione: entra solo chi ha i requisiti.</span></div>
     </div>
-    <div class="track-bar"><span class="tag">Tracciamento</span><span>Quando la call viene prenotata, <b>GoHighLevel invia l'evento Lead a Meta tramite API di conversione (CAPI)</b>. La campagna ottimizza su quell'evento.</span></div>
+    <div class="track-bar"><span class="tag">Tracciamento</span><span>Quando la call viene prenotata, <b>GoHighLevel invia l'evento Lead a Meta tramite API di conversione (CAPI)</b>. La campagna ottimizza su quell'evento.<br><b>Non usi GoHighLevel?</b> Nessun problema: installa il Pixel normalmente sulla pagina di conferma che si apre dopo la prenotazione, fai partire l'evento Lead da lì e verifica con l'estensione <b>Meta Pixel Helper</b> che scatti davvero, una volta per prenotazione.</span></div>
 
     <table class="compare">
       <tr><th></th><th>Funnel opt-in (Andromeda)</th><th>Funnel Discovery Call (Mentor)</th></tr>
@@ -414,6 +414,7 @@
           <li>Per questo l'evento parte da GoHighLevel, lato server, con le <strong>API di conversione (CAPI)</strong>.</li>
           <li>L'evento è <strong>Lead</strong>, ed è quello su cui ottimizza la campagna.</li>
           <li>Con i dati del form (email, telefono, nome) Meta riconosce meglio chi ha prenotato.</li>
+          <li><strong>Senza GoHighLevel</strong>: Pixel installato normalmente, evento Lead sulla pagina di conferma dopo la prenotazione, controllo con <strong>Meta Pixel Helper</strong>. Funziona lo stesso.</li>
         </ul>
       </div>
       <div class="bs">
@@ -432,7 +433,7 @@
       <label><input type="checkbox" /> Tutti i bottoni della pagina aprono il calendario giusto (quello dedicato all'ADV)</label>
       <label><input type="checkbox" /> La prenotazione di prova crea il contatto in GoHighLevel con tutte le risposte</label>
       <label><input type="checkbox" /> Arrivano la conferma via email e il messaggio WhatsApp</label>
-      <label><input type="checkbox" /> In Gestione eventi compare l'evento Lead arrivato dal server (CAPI), uno per prenotazione</label>
+      <label><input type="checkbox" /> In Gestione eventi compare l'evento Lead, uno per prenotazione (dal server con CAPI, oppure dal Pixel: in quel caso controllalo anche con Meta Pixel Helper)</label>
       <label><input type="checkbox" /> La prenotazione di prova viene cancellata dal calendario dopo il test</label>
     </div>
   </div>
