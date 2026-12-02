@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Discovery Call sì, ma con gli attributi — Pietro Carpino</title>
+  <meta name="description" content="Il funnel che porta alla prenotazione della Discovery Call di Mentor smontato blocco per blocco: pagina di vendita, calendario, form di candidatura, automazioni e tracciamento." />
+  <link rel="icon" type="image/jpeg" href="pro-pic-opt.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blu: #111547;
+      --blu-2: #1B2060;
+      --verde: #64D7A4;
+      --verde-ink: #1E9D68;
+      --grigio: #EAEBED;
+      --bg: #F4F5F8;
+      --card: #FFFFFF;
+      --ink: #111547;
+      --ink-2: #4A4E72;
+      --line: rgba(17,21,71,0.10);
+      --lp-card: rgba(255,255,255,0.05);
+      --lp-border: rgba(234,235,237,0.12);
+      --lp-muted: rgba(234,235,237,0.62);
+      --rosso: #F87171;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── HERO ── */
+    .top { background: var(--blu); color: var(--grigio); padding: 72px 0 80px; text-align: center; }
+    .top .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--verde); margin-bottom: 20px; }
+    .top h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; max-width: 800px; margin: 0 auto 24px; }
+    .top h1 span { color: var(--verde); }
+    .top p.lead { font-size: 18px; max-width: 640px; margin: 0 auto 32px; }
+    .byline { display: inline-flex; align-items: center; gap: 12px; padding: 6px 20px 6px 6px; border-radius: 50px; background: var(--blu-2); border: 1px solid rgba(100,215,164,0.30); text-align: left; }
+    .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--verde); }
+    .byline strong { display: block; font-size: 15px; }
+    .byline span { display: block; font-size: 12px; color: var(--lp-muted); }
+    .index { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px; }
+    .index a { font-size: 13px; font-weight: 600; color: var(--grigio); text-decoration: none; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--lp-border); }
+    .index a:hover { border-color: var(--verde); color: var(--verde); }
+
+    /* ── SEZIONI ── */
+    section.part { padding: 96px 0 24px; }
+    .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--verde-ink); margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .section-desc { font-size: 17px; color: var(--ink-2); max-width: 700px; margin-bottom: 48px; }
+    .section-desc strong { color: var(--ink); }
+
+    .principle { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--verde); border-radius: 16px; padding: 32px; margin: 0 0 24px; }
+    .principle h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+    .principle p { color: var(--ink-2); }
+    .principle p + p { margin-top: 10px; }
+    .principle strong { color: var(--ink); }
+    .rule { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: rgba(100,215,164,0.12); border: 1px solid rgba(100,215,164,0.35); }
+    .rule b { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde-ink); margin-bottom: 4px; }
+    .rule span { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+    /* ── PARTE 01: funnel ── */
+    .funnel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+    .fstep { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; margin-right: 26px; }
+    .fstep:last-child { margin-right: 0; }
+    .fstep:not(:last-child)::after { content: '→'; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); font-weight: 800; color: var(--verde-ink); font-size: 18px; }
+    .fstep em { font-style: normal; display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--verde); color: var(--blu); font-weight: 800; font-size: 12px; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .fstep b { display: block; font-size: 16px; margin-bottom: 6px; line-height: 1.3; }
+    .fstep span { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+    .fstep.accent { background: var(--blu); border-color: var(--blu); }
+    .fstep.accent b { color: var(--grigio); }
+    .fstep.accent span { color: var(--lp-muted); }
+    .track-bar { margin-top: 16px; display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px dashed rgba(17,21,71,0.25); border-radius: 14px; padding: 14px 18px; font-size: 14px; color: var(--ink-2); }
+    .track-bar b { color: var(--ink); }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: rgba(100,215,164,0.18); color: var(--verde-ink); white-space: nowrap; }
+
+    .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 40px; }
+    .compare th, .compare td { text-align: left; padding: 14px 18px; font-size: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .compare th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); background: rgba(17,21,71,0.03); }
+    .compare tr:last-child td { border-bottom: none; }
+    .compare td:first-child { font-weight: 700; width: 22%; }
+
+    /* ── MOCK pagina di vendita (scura) ── */
+    .mk { color: var(--grigio); text-align: center; font-size: 13px; line-height: 1.55; }
+    .mk > * + * { margin-top: 10px; }
+    .mk-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--lp-muted); }
+    .mk-nav .lnk { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mk-eyebrow { font-size: 11px; font-weight: 700; color: var(--verde); letter-spacing: 0.06em; text-transform: uppercase; }
+    .mk-h { font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+    .mk-h.sm { font-size: 18px; }
+    .mk-h span { color: var(--verde); }
+    .mk-p { color: var(--grigio); }
+    .mk-muted { color: var(--lp-muted); font-size: 12px; }
+    .mk-btn { display: inline-block; padding: 10px 18px; border-radius: 10px; background: var(--verde); color: var(--blu); font-weight: 800; font-size: 13px; box-shadow: 0 0 20px rgba(100,215,164,0.25); }
+    .mk-btn.sm { padding: 6px 12px; font-size: 11px; }
+    .mk-avatars { display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .mk-avatars i { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #3b4290, #64D7A4); border: 2px solid var(--blu); margin-left: -10px; display: inline-block; }
+    .mk-avatars i:first-child { margin-left: 0; }
+    .mk-quote { background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 12px; padding: 12px 14px; font-style: italic; text-align: left; }
+    .mk-quote small { display: block; font-style: normal; color: var(--lp-muted); margin-top: 4px; }
+    .mk-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .mk-chips span { font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--lp-border); background: var(--lp-card); }
+    .mk-list { text-align: left; list-style: none; }
+    .mk-list li { padding: 5px 0 5px 20px; position: relative; }
+    .mk-list li::before { content: '→'; position: absolute; left: 0; color: var(--verde); font-weight: 700; }
+    .mk-list.x li::before { content: '✕'; color: var(--rosso); }
+    .mk-list.ok li::before { content: '✓'; }
+    .mk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+    .mk-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+    .mk-grid div { background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 10px; padding: 10px; font-size: 12px; }
+    .mk-grid b { display: block; font-size: 12px; color: var(--grigio); margin-bottom: 2px; }
+    .mk-grid small { color: var(--lp-muted); font-size: 11px; }
+    .mk-grid .price { color: var(--verde); font-weight: 800; }
+    .mk-deadline { display: inline-block; font-size: 11px; font-weight: 800; color: var(--blu); background: #FBBF24; padding: 4px 10px; border-radius: 20px; }
+    .mk-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mk-steps div { background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 10px; padding: 8px 6px; font-size: 11px; font-weight: 700; }
+    .mk-steps em { font-style: normal; display: block; color: var(--verde); font-size: 11px; }
+    .mk-case { text-align: left; background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 12px; padding: 12px; }
+    .mk-case b { color: var(--verde); }
+    .mk-case div { font-size: 11px; color: var(--lp-muted); margin-top: 4px; }
+    .mk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+    .mk-two > div { background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 12px; padding: 10px; }
+    .mk-two h5 { font-size: 12px; margin-bottom: 4px; }
+    .mk-two .mk-list li { font-size: 11px; padding: 3px 0 3px 16px; }
+    .mk-letter { text-align: left; background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 12px; padding: 14px; }
+    .mk-letter p + p { margin-top: 6px; }
+    .mk-letter .author { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .mk-letter img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    .mk-faq { text-align: left; }
+    .mk-faq div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--lp-border); font-size: 12px; font-weight: 600; }
+    .mk-faq div::after { content: '+'; color: var(--verde); font-weight: 800; }
+    .mk-toast { display: inline-flex; gap: 8px; align-items: center; text-align: left; background: #fff; color: var(--blu); border-radius: 12px; padding: 8px 12px; font-size: 11px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+    .mk-toast i { width: 22px; height: 22px; border-radius: 50%; background: var(--verde); display: inline-block; }
+    .mk-footer { font-size: 10px; color: rgba(234,235,237,0.35); border-top: 1px solid rgba(234,235,237,0.08); padding-top: 10px; }
+
+    /* ── PARTE 02: griglia dissezionata ── */
+    .dissect { display: grid; grid-template-columns: 1fr 440px 1fr; column-gap: 40px; }
+    .drow { display: contents; }
+    .annot { display: flex; align-items: center; }
+    .annot.left { justify-content: flex-end; text-align: right; }
+    .annot.right { justify-content: flex-start; text-align: left; }
+    .callout { max-width: 250px; }
+    .callout b { display: block; font-size: 13px; font-weight: 800; color: var(--verde-ink); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+    .callout span { font-size: 15px; color: var(--ink); line-height: 1.45; }
+    .lblock { position: relative; background: var(--blu); padding: 18px 28px; border-bottom: 1px dashed rgba(234,235,237,0.10); }
+    .lblock.first { padding-top: 22px; border-radius: 20px 20px 0 0; }
+    .lblock.last { padding-bottom: 24px; border-radius: 0 0 20px 20px; border-bottom: none; }
+    .num { position: absolute; top: 14px; left: -16px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; background: var(--verde); color: var(--blu); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px var(--bg); text-decoration: none; }
+    .num.r { left: auto; right: -16px; }
+    a.num:hover { transform: scale(1.08); }
+
+    /* ── PARTE 03: blocchi esplosi ── */
+    .ex-row { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; padding: 56px 0; border-top: 1px solid var(--line); }
+    .ex-num { font-size: 13px; font-weight: 800; color: var(--verde-ink); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .ex-title { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .ex-sub { font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
+    .ex-body p { color: var(--ink-2); }
+    .ex-body p + p { margin-top: 10px; }
+    .ex-body strong { color: var(--ink); }
+    .demo { background: var(--blu); border-radius: 16px; padding: 22px; box-shadow: 0 20px 40px rgba(17,21,71,0.18); }
+    .tpl { margin-top: 16px; background: var(--card); border: 1px dashed rgba(17,21,71,0.25); border-radius: 12px; padding: 16px 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: var(--ink); }
+    .tpl small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+    .tpl em { font-style: normal; background: rgba(100,215,164,0.22); padding: 1px 4px; border-radius: 4px; }
+    .tpl-note { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+
+    /* ── PARTE 04: calendario + form ── */
+    .cal { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px rgba(17,21,71,0.08); margin-bottom: 40px; }
+    .cal-left { padding: 28px; border-right: 1px solid var(--line); }
+    .cal-left img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+    .cal-left small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .cal-left h3 { font-size: 20px; font-weight: 800; margin: 2px 0 10px; }
+    .cal-left p { font-size: 14px; color: var(--ink-2); }
+    .cal-left p + p { margin-top: 10px; }
+    .cal-left p strong { color: var(--ink); }
+    .cal-right { padding: 28px; }
+    .cal-right h4 { font-size: 15px; margin-bottom: 14px; }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 12px; color: var(--ink-2); margin-bottom: 16px; }
+    .cal-days span.on { background: var(--blu); color: #fff; border-radius: 50%; font-weight: 700; }
+    .cal-days span.av { color: var(--ink); font-weight: 700; }
+    .cal-slots { display: grid; gap: 8px; }
+    .cal-slots span { border: 1px solid var(--blu); border-radius: 8px; padding: 8px; text-align: center; font-size: 13px; font-weight: 600; }
+    .cal-slots span.sel { background: var(--blu); color: #fff; }
+    .cal-note { font-size: 12px; color: var(--ink-2); margin-top: 12px; }
+
+    .qtable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .qtable th, .qtable td { text-align: left; padding: 14px 18px; font-size: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .qtable th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); background: rgba(17,21,71,0.03); }
+    .qtable tr:last-child td { border-bottom: none; }
+    .qtable td:first-child { width: 34px; font-weight: 800; color: var(--verde-ink); }
+    .qtable td:nth-child(2) { width: 38%; font-weight: 600; }
+    .qtable td:nth-child(3) { width: 24%; color: var(--ink-2); font-size: 13px; }
+    .qtable td:nth-child(4) { color: var(--ink-2); }
+    .qgroup td { background: rgba(100,215,164,0.10); font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--verde-ink) !important; }
+
+    /* ── PARTE 05: dopo la prenotazione ── */
+    .bs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .bs h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .bs p { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+    .bs ul { list-style: none; }
+    .bs li { font-size: 14px; color: var(--ink-2); padding: 6px 0 6px 18px; position: relative; line-height: 1.5; }
+    .bs li::before { content: ''; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+    .bs li strong { color: var(--ink); }
+    .checklist { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
+    .checklist h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: 15px; cursor: pointer; }
+    .checklist input { margin-top: 5px; accent-color: var(--verde-ink); width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── PARTE 06: prompt ── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .step em { font-style: normal; display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: var(--blu); font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .step b { display: block; font-size: 16px; margin-bottom: 4px; }
+    .step span { font-size: 14px; color: var(--ink-2); }
+    .prompt-box { background: var(--blu); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(17,21,71,0.25); }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--lp-border); }
+    .prompt-head b { color: var(--grigio); font-size: 14px; }
+    .copy-btn { border: none; border-radius: 10px; padding: 10px 18px; cursor: pointer; background: var(--verde); color: var(--blu); font: 700 14px 'Inter', sans-serif; }
+    .copy-btn:hover { box-shadow: 0 0 24px rgba(100,215,164,0.45); }
+    .prompt-box pre { margin: 0; padding: 22px; max-height: 520px; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: var(--grigio); white-space: pre-wrap; }
+
+    footer.site { margin-top: 96px; padding: 32px 0 48px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+    footer.site a { color: var(--ink-2); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .dissect { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .annot { display: none; }
+      .ex-row { grid-template-columns: 1fr; gap: 28px; }
+      .funnel { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+      .fstep { margin-right: 0 !important; }
+      .fstep::after { display: none; }
+      .bs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .top { padding: 56px 0 64px; }
+      section.part { padding-top: 72px; }
+      .steps, .funnel, .cal { grid-template-columns: 1fr; }
+      .cal-left { border-right: none; border-bottom: 1px solid var(--line); }
+      .lblock { padding: 16px 26px; }
+      .num { left: -10px; } .num.r { right: -10px; }
+      .demo { padding: 18px; }
+      .qtable td:nth-child(3), .qtable th:nth-child(3) { display: none; }
+      .compare td, .compare th { padding: 12px; font-size: 13px; }
+      .track-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="top">
+  <div class="container">
+    <div class="eyebrow">Guida per gli studenti · Mentor</div>
+    <h1>Discovery Call sì, ma <span>con gli attributi</span></h1>
+    <p class="lead">Il funnel che porta alla prenotazione della Discovery Call di Mentor, smontato pezzo per pezzo: pagina di vendita, calendario, form di candidatura, automazioni e tracciamento.</p>
+    <div class="byline">
+      <img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="48" height="48" />
+      <div><strong>di Pietro Carpino</strong><span>Meta Advertiser da 10+ anni · $1.8M gestiti</span></div>
+    </div>
+    <nav class="index">
+      <a href="#parte-1">01 · Il funnel</a>
+      <a href="#parte-2">02 · La pagina dissezionata</a>
+      <a href="#parte-3">03 · I 16 blocchi</a>
+      <a href="#parte-4">04 · Calendario e candidatura</a>
+      <a href="#parte-5">05 · Dopo la prenotazione</a>
+      <a href="#parte-6">06 · Costruisci il tuo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ PARTE 01 ══════════ -->
+<section class="part" id="parte-1">
+  <div class="container">
+    <div class="section-tag">Parte 01 · Il funnel</div>
+    <h2 class="section-title">Dall'annuncio alla call, in cinque passaggi.</h2>
+    <p class="section-desc">Qui non regali un contenuto: chiedi a una persona fredda di candidarsi per un percorso ad alto investimento. Per questo la pagina è lunga, ogni bottone porta allo stesso calendario e la candidatura fa da filtro. <strong>Il traffico arriva solo da Meta Ads.</strong></p>
+
+    <div class="funnel">
+      <div class="fstep"><em>1</em><b>Annuncio Meta</b><span>Traffico 100% a pagamento, campagna ottimizzata per l'evento Lead.</span></div>
+      <div class="fstep"><em>2</em><b>Pagina di vendita</b><span>Lunga, con 9 bottoni che portano tutti al calendario.</span></div>
+      <div class="fstep accent"><em>3</em><b>Calendario + candidatura</b><span>Scelta dell'orario, poi 4 campi di contatto e 7 domande di qualifica.</span></div>
+      <div class="fstep"><em>4</em><b>Automazioni</b><span>Email e WhatsApp da GoHighLevel dopo la prenotazione.</span></div>
+      <div class="fstep"><em>5</em><b>Discovery Call</b><span>30 minuti di valutazione: entra solo chi ha i requisiti.</span></div>
+    </div>
+    <div class="track-bar"><span class="tag">Tracciamento</span><span>Quando la call viene prenotata, <b>GoHighLevel invia l'evento Lead a Meta tramite API di conversione (CAPI)</b>. La campagna ottimizza su quell'evento.</span></div>
+
+    <table class="compare">
+      <tr><th></th><th>Funnel opt-in (Andromeda)</th><th>Funnel Discovery Call (Mentor)</th></tr>
+      <tr><td>Cosa chiedi</td><td>Email e telefono in cambio di un contenuto gratuito</td><td>Una candidatura per un percorso a pagamento</td></tr>
+      <tr><td>Lunghezza pagina</td><td>Corta: il form si vede senza scrollare</td><td>Lunga: deve rispondere a tutte le obiezioni prima della call</td></tr>
+      <tr><td>Form</td><td>3 campi, nessuna domanda</td><td>4 campi + 7 domande di qualifica, incluso il budget</td></tr>
+      <tr><td>Obiettivo del form</td><td>Far entrare più persone possibile, senza dati finti</td><td>Far entrare solo chi è in target e può investire</td></tr>
+      <tr><td>Dopo il form</td><td>Thank you page + sequenza di 6 email</td><td>Automazioni email e WhatsApp fino alla call</td></tr>
+      <tr><td>Evento Meta</td><td>Lead dal Pixel sulla thank you page</td><td>Lead via CAPI da GoHighLevel alla prenotazione</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 02 ══════════ -->
+<section class="part" id="parte-2">
+  <div class="container">
+    <div class="section-tag">Parte 02 · La pagina di vendita dissezionata</div>
+    <h2 class="section-title">Questa è la pagina. Vediamo ogni pezzo.</h2>
+    <p class="section-desc">Sotto trovi la struttura della pagina "Accedi a Mentor", in versione ridotta: per ogni blocco i titoli e gli elementi reali, senza tutto il testo. Ogni cerchio verde è un blocco. Clicca un numero per la spiegazione completa.</p>
+    <div class="dissect" id="dissect"></div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 03 ══════════ -->
+<section class="part" id="parte-3">
+  <div class="container">
+    <div class="section-tag">Parte 03 · I 16 blocchi esplosi</div>
+    <h2 class="section-title">Adesso entriamo dentro ogni blocco.</h2>
+    <p class="section-desc">Per ogni blocco: cosa fa, perché sta in quel punto, la regola da non sbagliare e lo schema da riempire con la tua offerta. Gli esempi sono i testi reali della pagina Mentor.</p>
+
+    <div class="principle">
+      <h3>Principio fondamentale: una sola azione, ripetuta per tutta la pagina.</h3>
+      <p>La pagina di vendita di una call non chiude la vendita: <strong>vende la call</strong>. Ogni blocco risponde a un dubbio diverso (funziona? fa per me? chi sei? quanto costa?) e subito dopo offre lo stesso bottone. Chi è già convinto al terzo blocco prenota lì; chi ha bisogno della lettera finale prenota in fondo.</p>
+      <p>Nella pagina Mentor i bottoni verso il calendario sono 9, con testi diversi ("Accedi Ora", "Diventa IL Professionista", "Imparalo Ora", "Scopri MENTOR", "Prenota la Discovery Call", "Unisciti a Loro", "Accedi a MENTOR") ma una sola destinazione.</p>
+      <div class="rule"><b>Regola</b><span>Nessun link che porta fuori dal funnel. Ogni bottone apre il calendario, e un bottone segue ogni blocco che risolve un dubbio.</span></div>
+    </div>
+
+    <div id="explode"></div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 04 ══════════ -->
+<section class="part" id="parte-4">
+  <div class="container">
+    <div class="section-tag">Parte 04 · Calendario e candidatura</div>
+    <h2 class="section-title">Il calendario è un filtro, non una formalità.</h2>
+    <p class="section-desc">Il bottone apre il calendario di GoHighLevel. Prima si sceglie l'orario, poi si compila la candidatura. La pagina del calendario ripete in poche righe <strong>cosa succederà nella call e per chi è</strong>, così chi cerca informazioni generiche si ferma qui.</p>
+
+    <div class="cal">
+      <div class="cal-left">
+        <img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="64" height="64" />
+        <small>Mentor - Discovery Call</small>
+        <h3>Discovery Call Mentor - ADV</h3>
+        <p><strong>⏱ 30 min</strong></p>
+        <p><strong>Ti stai candidando per entrare in Mentor 🔵</strong></p>
+        <p><strong>Mentor è l'affiancamento 1to1 riservato a Meta Advertiser e responsabili team marketing</strong> che vogliono costruire un metodo di lavoro solido e scalare con sicurezza.</p>
+        <p><strong>Questa call è una sessione di valutazione.</strong> Analizzeremo la tua situazione attuale, capirò se hai i requisiti per entrare in affiancamento e se Mentor fa 100% al caso tuo.</p>
+        <p>Se stai cercando info generiche, le trovi in landing. Se sei pronto/a per investire su te stesso/a e vuoi capire come farlo nel modo giusto, allora ha senso parlarne.</p>
+      </div>
+      <div class="cal-right">
+        <h4>Scegli data e orario</h4>
+        <div class="cal-days">
+          <span>D</span><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span>
+          <span></span><span></span><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span>
+          <span>6</span><span>7</span><span class="av">8</span><span class="av">9</span><span class="av">10</span><span class="av">11</span><span>12</span>
+        </div>
+        <div class="cal-slots"><span class="sel">13:30</span><span>14:00</span><span>14:30</span><span>15:00</span></div>
+        <p class="cal-note">Pochi orari disponibili: la call è un appuntamento con valore, non uno slot sempre libero.</p>
+      </div>
+    </div>
+
+    <div class="principle">
+      <h3>Il form di candidatura: 4 campi di contatto, 7 domande di qualifica.</h3>
+      <p>Dopo l'orario arriva il form. Ogni domanda ha un compito preciso: <strong>preparare la call, scartare chi non è in target o qualificare l'investimento</strong>. Tutte le risposte sono obbligatorie e quasi tutte a scelta multipla, così si compilano in fretta e si leggono in un colpo d'occhio prima della call.</p>
+      <div class="rule"><b>Regola</b><span>Più l'offerta costa, più il form può essere lungo. Ma ogni domanda deve servire a decidere qualcosa prima della call.</span></div>
+    </div>
+
+    <table class="qtable">
+      <tr><th>#</th><th>Domanda (testo reale)</th><th>Risposte</th><th>A cosa serve</th></tr>
+      <tr class="qgroup"><td colspan="4">Contatti</td></tr>
+      <tr><td>1</td><td>Nome · Cognome</td><td>Testo</td><td>Identificare il contatto nel CRM.</td></tr>
+      <tr><td>2</td><td>Numero di cellulare o Whatsapp</td><td>Telefono (+39)</td><td>Promemoria WhatsApp e contatto diretto. "o Whatsapp" fa capire dove arriveranno i messaggi.</td></tr>
+      <tr><td>3</td><td>La tua miglior mail</td><td>Email</td><td>Conferma, link alla call e sequenza email.</td></tr>
+      <tr class="qgroup"><td colspan="4">Qualifica</td></tr>
+      <tr><td>4</td><td>Come hai conosciuto l'affiancamento Mentor?</td><td>Instagram (seguo / non seguo Pietro), Facebook ADV, Google, TikTok, Passaparola, LinkedIn</td><td>Sapere da quale canale arriva il contatto e quanto ti conosce già (chi ti segue è più caldo).</td></tr>
+      <tr><td>5</td><td>Di cosa ti occupi al momento?</td><td>Imprenditore · Advertiser freelance · Advertiser in azienda</td><td>Capire il profilo: in call cambia il modo di presentare il percorso.</td></tr>
+      <tr><td>6</td><td>Che tipologia di progetto Meta Ads stai gestendo?</td><td>Lead Generation · eCommerce · Attività Locale</td><td>Arrivare in call sapendo su che tipo di campagne lavora.</td></tr>
+      <tr><td>7</td><td>Qual è il budget giornaliero ADV che stai investendo?</td><td>Da €20–50/day a oltre €500/day</td><td>Misurare il livello: chi gestisce budget più alti ha più bisogno di metodo.</td></tr>
+      <tr><td>8</td><td>Descrivi la tua situazione attuale come Meta Advertiser… <em>Risposte vaghe annulleranno la candidatura.</em></td><td>Testo libero</td><td>L'unica domanda aperta: la qualità della risposta dice quanto è motivato. L'avvertenza scoraggia chi compila a caso.</td></tr>
+      <tr><td>9</td><td>Hai già avuto altre esperienze con corsi, percorsi, affiancamenti?</td><td>Sì · No</td><td>Sapere se ha già investito in formazione e quali aspettative porta.</td></tr>
+      <tr><td>10</td><td>Mentor è un affiancamento completo su più mesi, 100% 1to1. Se cerchi un video corso, non candidarti… quanto avevi preventivato di poter investire?</td><td>€2.000–3.000 fino a €6.000–7.000</td><td>Il filtro più importante: dichiara che è un investimento serio e fa scegliere una fascia. Chi non può permetterselo si ferma qui.</td></tr>
+      <tr><td>11</td><td>Qualora potessimo davvero aiutarti, quando saresti disponibile per partire?</td><td>Quanto prima · Anche questa settimana · Nei prossimi 30 giorni</td><td>Misurare l'urgenza. Tutte le opzioni sono vicine: nessuna risposta "fra qualche mese".</td></tr>
+    </table>
+    <p class="tpl-note" style="margin-top:14px">Il bottone finale dice "Prenota Discovery Call". Sotto, i link a Privacy Policy e Termini di servizio.</p>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 05 ══════════ -->
+<section class="part" id="parte-5">
+  <div class="container">
+    <div class="section-tag">Parte 05 · Dopo la prenotazione</div>
+    <h2 class="section-title">La call si vince prima della call.</h2>
+    <p class="section-desc">Una call prenotata non è una call fatta. Tra la prenotazione e l'appuntamento passano giorni: è lì che servono le automazioni, e che parte il segnale per l'algoritmo.</p>
+
+    <div class="bs-grid">
+      <div class="bs">
+        <h3>Automazioni email e WhatsApp</h3>
+        <p>Alla prenotazione GoHighLevel fa partire una serie di messaggi su due canali. A cosa servono:</p>
+        <ul>
+          <li><strong>Confermare</strong> data, orario e link della call.</li>
+          <li><strong>Ricordare</strong> l'appuntamento nei giorni e nelle ore prima, per ridurre chi non si presenta.</li>
+          <li><strong>Scaldare</strong> la persona prima della call: casi studio, cosa preparare, cosa aspettarsi.</li>
+          <li>Usare <strong>WhatsApp</strong> oltre all'email: è il canale che si legge davvero, per questo il form chiede "cellulare o Whatsapp".</li>
+        </ul>
+      </div>
+      <div class="bs">
+        <h3>Tracciamento: Lead via CAPI</h3>
+        <ul>
+          <li>La prenotazione avviene nel calendario di GoHighLevel, non sulla pagina di vendita: <strong>il Pixel della pagina non vede la candidatura</strong>.</li>
+          <li>Per questo l'evento parte da GoHighLevel, lato server, con le <strong>API di conversione (CAPI)</strong>.</li>
+          <li>L'evento è <strong>Lead</strong>, ed è quello su cui ottimizza la campagna.</li>
+          <li>Con i dati del form (email, telefono, nome) Meta riconosce meglio chi ha prenotato.</li>
+        </ul>
+      </div>
+      <div class="bs">
+        <h3>Campagne</h3>
+        <ul>
+          <li>Traffico <strong>100% a pagamento</strong> da Meta Ads verso la pagina di vendita.</li>
+          <li>Obiettivo <strong>Lead</strong>, ottimizzato sull'evento inviato via CAPI.</li>
+          <li>Il calendario <strong>Discovery Call Mentor - ADV</strong> è dedicato al traffico a pagamento: le prenotazioni da ADV restano separate dalle altre fonti.</li>
+          <li>UTM su ogni annuncio, per sapere quale creatività porta le call migliori.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <h3>Test prima di accendere le campagne</h3>
+      <label><input type="checkbox" /> Tutti i bottoni della pagina aprono il calendario giusto (quello dedicato all'ADV)</label>
+      <label><input type="checkbox" /> La prenotazione di prova crea il contatto in GoHighLevel con tutte le risposte</label>
+      <label><input type="checkbox" /> Arrivano la conferma via email e il messaggio WhatsApp</label>
+      <label><input type="checkbox" /> In Gestione eventi compare l'evento Lead arrivato dal server (CAPI), uno per prenotazione</label>
+      <label><input type="checkbox" /> La prenotazione di prova viene cancellata dal calendario dopo il test</label>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 06 ══════════ -->
+<section class="part" id="parte-6">
+  <div class="container">
+    <div class="section-tag">Parte 06 · Costruisci il tuo</div>
+    <h2 class="section-title">Adesso tocca a te. Copia il prompt.</h2>
+    <p class="section-desc">Incollalo in Claude. Prima ti fa le domande giuste, una alla volta. Poi scrive il copy dei 16 blocchi, il testo del calendario e le domande della candidatura. Infine ti dà la pagina pronta.</p>
+
+    <div class="steps">
+      <div class="step"><em>1</em><b>Rispondi alle domande</b><span>Offerta, target, problema, prove, percorso, prezzo, requisiti.</span></div>
+      <div class="step"><em>2</em><b>Approva il copy</b><span>Ricevi i testi della pagina, del calendario e della candidatura. Correggi prima di andare avanti.</span></div>
+      <div class="step"><em>3</em><b>Ricevi la pagina</b><span>Un file HTML con tutti i bottoni collegati al tuo calendario.</span></div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-head"><b>Prompt pagina Discovery Call · Metodo Pietro Carpino</b><button class="copy-btn" id="copy-btn">Copia il prompt</button></div>
+<pre id="prompt">Sei un copywriter e sviluppatore esperto di funnel per servizi ad alto investimento venduti tramite call (consulenze, affiancamenti, percorsi 1to1), con traffico da Meta Ads.
+
+Il funnel è: annuncio Meta → pagina di vendita lunga → calendario con form di candidatura → automazioni email e WhatsApp → Discovery Call.
+La pagina di vendita non vende il servizio: vende la call. Ogni blocco risolve un dubbio e subito dopo propone lo stesso bottone, che apre il calendario.
+
+I 16 blocchi della pagina, in ordine:
+1. BARRA: a chi è rivolta + menu con ancore + bottone
+2. PROVA SOCIALE IMMEDIATA: avatar + numero di clienti/studenti
+3. HEADLINE: il risultato che il target vuole, nelle sue parole
+4. SOTTOTITOLO + BOTTONE + MINI TESTIMONIANZA
+5. CREDIBILITÀ: settori o clienti in cui hai ottenuto risultati
+6. PROBLEMA: perché quello che il target sa fare oggi non basta più
+7. AGITAZIONE: una scena concreta e i momenti che il target ha già vissuto, poi il vero problema + bottone
+8. IL METODO + GLI ERRORI: i 4 errori che tengono bloccato il target
+9. LA SOLUZIONE: nome del servizio, trasformazione da A a B, 4 benefici + bottone
+10. COSA INCLUDE + BONUS: cosa ricevi, bonus con valore in € e scadenza + bottone
+11. IL PERCORSO: gli step dalla call all'inizio del lavoro
+12. CASI STUDIO + WALL OF LOVE: prima / cosa abbiamo fatto / oggi, screenshot dei messaggi + bottone
+13. PER CHI È / NON È
+14. CHI SONO + LETTERA: la storia personale che porta al servizio, con P.S. + bottone
+15. FAQ: le obiezioni vere (durata, prezzo, tempo richiesto, differenza da un corso, risultati)
+16. CTA FINALE: domanda secca + bottone, footer legale, notifiche "X si è candidato"
+
+# IL TUO COMPITO
+Aiutarmi a costruire la mia pagina di vendita, il testo del calendario e la candidatura.
+
+# REGOLA CRITICA
+Prima di scrivere qualsiasi testo, fammi queste domande UNA ALLA VOLTA, aspettando la risposta prima di passare alla successiva:
+1. Cos'è il servizio che vendi in call? Formato, durata, cosa riceve il cliente.
+2. A chi è rivolto? Ruolo, livello, situazione attuale. E a chi NON è rivolto.
+3. Qual è il problema che il target vive ogni giorno? Raccontami una scena concreta, con le parole che userebbe lui.
+4. Quali sono i 4 errori che vedi fare più spesso al tuo target?
+5. Cosa cambia per il cliente dopo il percorso? Da dove parte (A) e dove arriva (B).
+6. Quali prove hai? Numeri verificabili, settori/clienti, almeno 3 casi studio (prima / cosa avete fatto / risultato), testimonianze.
+7. Quali sono gli step dalla call all'inizio del lavoro? Ci sono bonus? Hanno un valore e una scadenza reali?
+8. Qual è la tua storia: perché fai questo lavoro e perché hai creato questo servizio?
+9. Quali obiezioni senti più spesso in call? (prezzo, tempo, risultati, differenza da un corso...)
+10. Quanto costa il servizio (fasce) e quali requisiti deve avere chi entra?
+11. Dati tecnici: link del calendario, ragione sociale e partita IVA, link Privacy Policy, colori e font del brand.
+
+# PASSO 1: COPY
+Quando ho risposto a tutto, scrivimi:
+- il copy dei 16 blocchi, con il nome del blocco davanti e il testo di ogni bottone;
+- il testo da mettere accanto al calendario: cosa succede nella call, per chi è, per chi non è;
+- le domande della candidatura: nome, cognome, cellulare o WhatsApp, email + 6-8 domande di qualifica obbligatorie, quasi tutte a scelta multipla (canale da cui arriva, ruolo, tipo di progetto, budget gestito, situazione attuale in testo libero con avvertenza "risposte vaghe annulleranno la candidatura", esperienze precedenti, fascia di investimento preventivata, quando può partire). Per ogni domanda spiegami a cosa serve.
+Aspetta la mia approvazione.
+
+# PASSO 2: LA PAGINA
+Dopo l'approvazione crea un file index.html in HTML, CSS e JavaScript puro (niente framework):
+- Mobile-first, una colonna, leggibile su telefono.
+- Tutti i bottoni portano allo stesso link del calendario. Nessun link che esce dal funnel.
+- Menu in alto con ancore alle sezioni e un bottone sempre visibile.
+- Le FAQ si aprono e chiudono al click.
+- Immagini con width e height dichiarate; segnaposto chiari dove vanno foto, loghi e screenshot.
+- Footer con ragione sociale, partita IVA e Privacy Policy.
+
+Alla fine ricordami cosa controllare: tutti i bottoni aprono il calendario giusto, la prenotazione crea il contatto nel CRM con le risposte, partono email e WhatsApp, e l'evento Lead arriva a Meta via CAPI alla prenotazione.</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    Hiros SHPK - M51309006G ·
+    <a href="https://www.iubenda.com/privacy-policy/82641977" target="_blank" rel="noopener">Privacy Policy</a> ·
+    <a href="https://www.iubenda.com/privacy-policy/82641977/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a>
+  </div>
+</footer>
+
+<script>
+  // ── I blocchi della pagina "Accedi a Mentor" (Parte 02 e 03) ──
+  const BLOCKS = [
+    { id: 'barra', name: 'Barra + menu + bottone', note: 'A chi parli, dove andare, e il bottone sempre a portata.',
+      html: '<div class="mk-eyebrow">Per Meta Advertiser che vogliono lavorare con metodo</div><div class="mk-nav"><div class="lnk"><span>Cosa Include</span><span>Bonus</span><span>Testimonianze</span><span>Chi Sono</span><span>FAQ</span></div><span class="mk-btn sm">Accedi Ora</span></div>' },
+    { id: 'prova', name: 'Prova sociale immediata', note: 'Prima ancora del titolo: altri si fidano già.',
+      html: '<div class="mk-avatars"><i></i><i></i><i></i><i></i><i></i><b style="margin-left:6px">+100 Studenti Formati</b></div>' },
+    { id: 'headline', name: 'Headline', note: 'Il risultato che il target vuole, nelle sue parole.',
+      html: '<div class="mk-h">Acquisisci un metodo di lavoro per gestire le tue Meta Ads <span>senza improvvisare.</span></div>' },
+    { id: 'sottotitolo', name: 'Sottotitolo + bottone + testimonianza', note: 'Cos\'è, con i numeri. Poi il primo invito e una voce reale.',
+      html: '<p class="mk-p">In MENTOR lavoriamo 1to1 sulle tue Meta Ads: ti insegniamo a leggere i dati, padroneggiare Andromeda e prendere decisioni sicure, dopo aver gestito +1.8M€ in Meta Ads e +700K con oltre 100 studenti MENTOR.</p><span class="mk-btn">Candidati per l\'affiancamento MENTOR</span><div class="mk-quote">"Prima di entrare in Mentor mi sentivo frustrato perché non riuscivo a valorizzare il mio lavoro, oggi ho un metodo chiaro e comprovato."<small>Stefano — Studente</small></div>' },
+    { id: 'nicchie', name: 'Credibilità: le nicchie', note: 'Risultati in tanti settori: "funziona anche per il mio".',
+      html: '<div class="mk-h sm">Ho scalato brand in <span>15+ nicchie.</span></div><p class="mk-muted">Aumentando i loro risultati fino al 300%.</p><div class="mk-chips"><span>Sartoria</span><span>Beachwear</span><span>Orologi</span><span>Sportswear</span><span>Health-tech</span><span>Dentista Estetico</span><span>Food</span><span>Cosmetica</span><span>Paid Agency</span><span>…</span></div>' },
+    { id: 'problema', name: 'Problema', note: 'Perché quello che sa fare oggi non basta più.',
+      html: '<div class="mk-h sm">Tecnicismi? <span>Oggi sono Irrilevanti.</span></div><p class="mk-p">I Meta Advertiser che scalano a 6-7 cifre non sono più bravi di te tecnicamente, <b>HANNO UN METODO.</b></p><ul class="mk-list"><li>Un sistema per analizzare le campagne senza stress e ansia</li><li>Un sistema per presentare i risultati con autorevolezza</li><li>Un sistema per sapere ESATTAMENTE cosa guardare</li></ul>' },
+    { id: 'agitazione', name: 'Agitazione', note: 'Una scena vissuta, poi il vero problema. Poi il bottone.',
+      html: '<p class="mk-p"><b>Immagina questo scenario:</b> lunedì mattina, squilla il telefono. È quel cliente che speri non chiami mai. "Ho visto che il costo per risultato è salito… cosa sta succedendo?"</p><ul class="mk-list x"><li>Il cliente che chiede "siamo sicuri della direzione?"</li><li>L\'ansia del weekend rovinato</li><li>Il terrore di aprire Ads Manager la mattina</li></ul><p class="mk-p">Il vero problema è non saper spiegare <b>PERCHÉ</b> è alto.</p><span class="mk-btn">Diventa IL Professionista</span>' },
+    { id: 'errori', name: 'Il Metodo + i 4 errori', note: 'Dai un nome agli errori: il lettore si riconosce.',
+      html: '<div class="mk-h sm">Il Metodo</div><span class="mk-btn sm">Imparalo Ora</span><div class="mk-h sm">I 4 errori che rovinano la tua carriera da Meta Advertiser</div><div class="mk-grid"><div><b>Sei un "Button Clicker"</b><small>sperimenti a caso</small></div><div><b>Nessun Sistema di Analisi</b><small>dipendi dalla fortuna</small></div><div><b>Svaluti le tue Competenze</b><small>competi sul prezzo</small></div><div><b>Non comunichi il Valore</b><small>il cliente non rinnova</small></div></div>' },
+    { id: 'soluzione', name: 'La soluzione + i benefici', note: 'Il nome del servizio e la trasformazione da A a B.',
+      html: '<p class="mk-muted">La soluzione?</p><div class="mk-h"><span>MENTOR</span></div><p class="mk-p">L\'affiancamento 1to1 che ti porta da "Meta Advertiser Insicuro e Bloccato" a "Professionista che Sa Esattamente Cosa Guardare".</p><span class="mk-btn">Scopri MENTOR</span><div class="mk-grid"><div><b>Fine dell\'ansia da Risultati</b></div><div><b>Analizza come un PRO</b></div><div><b>Metodo di lavoro affermato</b></div><div><b>Posizionamento Senior</b></div></div>' },
+    { id: 'include', name: 'Cosa include + bonus', note: 'Cosa ricevi, poi bonus con valore e scadenza.',
+      html: '<div class="mk-h sm">Cosa include MENTOR?</div><div class="mk-grid three"><div><b>Call 1-to-1</b><small>Consulenza</small></div><div><b>Analisi Campagne</b><small>Schermo condiviso</small></div><div><b>Supporto Slack</b><small>Canale dedicato</small></div></div><span class="mk-deadline">Solo candidandoti entro il 2 Dicembre</span><div class="mk-grid three"><div><b>GTM &amp; GA4</b><small class="price">€497</small></div><div><b>Framework</b><small class="price">€497</small></div><div><b>Content Strategy</b><small class="price">€497</small></div></div><span class="mk-btn">Prenota la Discovery Call</span>' },
+    { id: 'percorso', name: 'Il percorso', note: 'Cosa succede dopo il click, passo per passo.',
+      html: '<div class="mk-h sm">Il tuo percorso in MENTOR</div><div class="mk-steps"><div><em>1</em>Discovery Call</div><div><em>2</em>Valutazione</div><div><em>3</em>Approvazione</div><div><em>4</em>Onboarding</div><div><em>5</em>Audit Call</div><div><em>6</em>MENTOR</div></div>' },
+    { id: 'casi', name: 'Casi studio + Wall of Love', note: 'Storie con un prima e un dopo. Poi i messaggi veri.',
+      html: '<div class="mk-h sm">Cosa dicono gli Studenti?</div><div class="mk-case"><b>STEFANO:</b> Da "impostore" a 25.000€ in 48h dal suo lancio<div>Prima di Mentor… · In Mentor abbiamo costruito… · Oggi…</div></div><div class="mk-case"><b>SIMONE:</b> da €50 a €5.000/day in Ad Spend<div>+ Laura, Camillo, Silvia, Marco, Tiziana</div></div><p class="mk-p"><b>💙 Wall of Love 💙</b> — 25+ screenshot di messaggi</p><span class="mk-btn">Unisciti a Loro</span>' },
+    { id: 'perchi', name: 'Per chi è / non è', note: 'Il filtro dichiarato: chi non è in target si esclude da solo.',
+      html: '<div class="mk-two"><div><h5>È perfetto per te se:</h5><ul class="mk-list ok"><li>Non sei principiante, ma sei bloccato a un livello "medio"</li><li>Vuoi un framework per tutta la carriera</li></ul></div><div><h5>NON fa per te se:</h5><ul class="mk-list x"><li>Pensi basti un videocorso</li><li>Cerchi la "pillola magica"</li></ul></div></div>' },
+    { id: 'lettera', name: 'Chi sono + la lettera', note: 'La storia che porta al servizio. Chiude con un P.S.',
+      html: '<div class="mk-letter"><div class="author"><img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="36" height="36" /><div><b>Chi Sono Io?</b><div class="mk-muted">E perché dovresti ascoltarmi?</div></div></div><p><b>Una Lettera per Te.</b> Settembre 2010. Avevo 15 anni… il primo iPod da 30€… 7 anni di tentativi… nel 2018 fondo Crescere Digitale… per questo ho creato MENTOR.</p><p class="mk-muted">P.S. – Quello stesso iPod da 30€ è ancora nel mio cassetto… Il tuo passo è quella Discovery Call.</p></div><span class="mk-btn">Prenota la Discovery Call</span>' },
+    { id: 'faq', name: 'FAQ', note: 'Le obiezioni vere, risposte prima della call.',
+      html: '<div class="mk-h sm">Potresti chiederti:</div><div class="mk-faq"><div>Cosa succede esattamente dentro Mentor?</div><div>Quanto dura l\'affiancamento?</div><div>Perché non esponete il prezzo?</div><div>Mi serve avere già clienti?</div><div>Quanto tempo devo dedicare ogni settimana?</div><div>E se non ho ottenuto risultati?</div></div>' },
+    { id: 'finale', name: 'CTA finale + notifiche', note: 'Una domanda secca, l\'ultimo bottone, la prova che altri si candidano.',
+      html: '<div class="mk-h">Improvvisi o vuoi <span>Crescere Davvero?</span></div><p class="mk-p">MENTOR è l\'ultimo investimento che farai sulla tua formazione Meta Ads.</p><span class="mk-btn">Prenota la Discovery Call</span><div><span class="mk-toast"><i></i><span><b>Marco C.</b> si è candidato per MENTOR! · 2 min fa · Verificato</span></span></div>' }
+  ];
+  const FOOTER = '<div class="mk-footer">2026 © Hiros SHPK · NUIS/P.IVA · Privacy Policy</div>';
+
+  // ── Spiegazioni estese (Parte 03) ──
+  const EXPLAIN = {
+    barra: {
+      sub: 'Chi, dove, e il bottone sempre a portata',
+      body: '<p>In una pagina lunga la persona deve poter saltare a quello che le interessa (cosa include, prezzo, testimonianze) e prenotare in qualsiasi momento. Per questo la barra ha tre cose: <strong>a chi è rivolta la pagina</strong>, un <strong>menu con ancore</strong> alle sezioni e un <strong>bottone</strong> che apre il calendario.</p><p>Il menu porta solo a sezioni della stessa pagina: nessun link verso il sito, il blog o i social.</p>',
+      rule: 'Menu solo con ancore interne. Il bottone in alto apre il calendario.',
+      tpl: 'Per <em>[target]</em> che vogliono <em>[risultato]</em><br><em>[Sezione]</em> · <em>[Sezione]</em> · … · [<em>Bottone</em>]',
+      note: ''
+    },
+    prova: {
+      sub: 'Prima ancora del titolo, altri si fidano già',
+      body: '<p>Una riga di avatar e un numero: "+100 Studenti Formati". Sta sopra il titolo perché chi arriva da un annuncio è freddo e la prima domanda che si fa è "chi è questo?". La risposta arriva prima che legga la promessa.</p>',
+      rule: 'Un numero vero e verificabile, con volti accanto.',
+      tpl: '[avatar × 5] +<em>[numero]</em> <em>[clienti/studenti]</em> <em>[verbo: formati, seguiti, affiancati]</em>',
+      note: ''
+    },
+    headline: {
+      sub: 'Il risultato, nelle parole del target',
+      body: '<p>La headline promette la trasformazione, non descrive il servizio. Non dice "affiancamento 1to1 su Meta Ads": dice cosa ottieni ("un metodo di lavoro") e da cosa ti liberi ("senza improvvisare").</p><p>La seconda parte nomina il dolore: chi si riconosce nell\'improvvisare continua a leggere.</p>',
+      rule: 'Verbo + risultato + il dolore da cui liberi. Mai il nome del servizio nel titolo.',
+      tpl: '<em>[Verbo]</em> <em>[il risultato che vuole]</em> <em>[senza / anche se]</em> <em>[il dolore che vive oggi]</em>.',
+      note: ''
+    },
+    sottotitolo: {
+      sub: 'Cos\'è, con i numeri. Poi il primo invito',
+      body: '<p>Il sottotitolo dice finalmente <strong>cos\'è</strong> (MENTOR, 1to1), <strong>cosa impari</strong> (leggere i dati, padroneggiare Andromeda, decidere con sicurezza) e <strong>perché crederci</strong> (+1.8M€ gestiti, +700K con oltre 100 studenti).</p><p>Subito sotto, un bottone "Candidati" e non "Compra" (nella pagina Mentor porta all\'introduzione più in basso, non ancora al calendario). Poi una mini testimonianza che conferma la promessa con una voce reale.</p>',
+      rule: 'Formato + cosa impari + numeri. Il bottone dice "candidati": la call si conquista.',
+      tpl: 'In <em>[NOME]</em> <em>[formato]</em>: <em>[3 cose che impari]</em>, dopo aver <em>[numeri]</em>.<br>[<em>Candidati per [nome]</em>]<br>"<em>[prima… oggi…]</em>" — <em>[Nome]</em>',
+      note: ''
+    },
+    nicchie: {
+      sub: '"Funziona anche per il mio settore"',
+      body: '<p>Chi lavora su un e-commerce di orologi si chiede se il metodo vale anche per lui. Una fila di settori reali (Sartoria, Beachwear, Orologi, Health-tech, Dentista Estetico, Food…) risponde prima che lo chieda.</p>',
+      rule: 'Settori reali, tanti, con il risultato medio accanto.',
+      tpl: 'Ho <em>[risultato]</em> in <em>[N]</em>+ nicchie. <em>[Risultato misurabile]</em>.<br>[<em>settore</em>] [<em>settore</em>] [<em>settore</em>] …',
+      note: ''
+    },
+    problema: {
+      sub: 'Perché quello che sa fare non basta più',
+      body: '<p>Il target è già bravo tecnicamente: se gli dici che non sa fare le campagne, chiude la pagina. Allora il blocco <strong>sposta il problema</strong>: "i tecnicismi oggi sono irrilevanti", chi scala "non è più bravo di te tecnicamente, HA UN METODO".</p><p>Segue l\'elenco di cosa fa un metodo, ognuno come "un sistema per…".</p>',
+      rule: 'Non attaccare le competenze del lettore: sposta il problema su ciò che gli manca.',
+      tpl: '<em>[Ciò che crede importante]</em>? Oggi è irrilevante.<br>Chi <em>[risultato]</em> non è più bravo di te: ha <em>[ciò che manca]</em>.<br>→ Un sistema per <em>[…]</em> × 4',
+      note: ''
+    },
+    agitazione: {
+      sub: 'Una scena vissuta, poi il vero problema',
+      body: '<p>Il blocco più lungo della pagina. Parte con una <strong>scena</strong> che il target ha vissuto davvero (il cliente che chiama il lunedì mattina perché il costo per risultato è salito), poi l\'elenco "Hai mai vissuto questi momenti?".</p><p>Chiude rivelando <strong>il vero problema</strong>: non il costo alto, ma non saper spiegare perché è alto. Qui la persona sente il bisogno: subito dopo arriva il bottone "Diventa IL Professionista".</p>',
+      rule: 'Scena concreta con dialogo reale → momenti riconoscibili → il vero problema → bottone.',
+      tpl: 'Immagina questo scenario: <em>[momento + luogo]</em>, <em>[cosa succede]</em>. "<em>[frase del cliente]</em>"<br>Hai mai vissuto questi momenti? <em>[5 momenti]</em><br>Il vero problema non è <em>[sintomo]</em>, è <em>[causa]</em>.',
+      note: ''
+    },
+    errori: {
+      sub: 'Dai un nome agli errori',
+      body: '<p>Prima l\'immagine del Metodo con il bottone "Imparalo Ora", poi <strong>i 4 errori</strong> che tengono bloccato il target, ognuno con un nome memorabile ("Button Clicker") e due righe di conseguenze.</p><p>Gli errori con un nome si ricordano: il lettore pensa "sono io" e cerca la soluzione nel blocco dopo.</p>',
+      rule: 'Quattro errori, ognuno con un nome e la sua conseguenza concreta.',
+      tpl: 'I 4 errori che <em>[conseguenza grave]</em>:<br><em>[Nome errore]</em> — <em>[cosa fa]</em>, <em>[cosa gli costa]</em> × 4',
+      note: ''
+    },
+    soluzione: {
+      sub: 'Il nome del servizio e la trasformazione',
+      body: '<p>Solo ora compare il nome, come risposta: "La soluzione? MENTOR". La definizione è una <strong>trasformazione da A a B</strong>, con le parole del target: da "Meta Advertiser Insicuro e Bloccato" a "Professionista che Sa Esattamente Cosa Guardare".</p><p>Seguono 4 benefici ("Quello che MENTOR fa per te, e che nessun corso può fare"), ognuno legato a uno degli errori di prima.</p>',
+      rule: 'Il servizio arriva dopo il problema. Definiscilo come un passaggio da A a B.',
+      tpl: 'La soluzione? <em>[NOME]</em><br>Il <em>[formato]</em> che ti porta da "<em>[stato A]</em>" a "<em>[stato B]</em>".<br><em>[Beneficio]</em> — <em>[come]</em> × 4',
+      note: ''
+    },
+    include: {
+      sub: 'Cosa ricevi, poi bonus con scadenza',
+      body: '<p>"Non un semplice videocorso, ma un vero training 1:1": tre componenti concrete (call 1-to-1, analisi campagne a schermo condiviso, supporto Slack), ognuna spiegata con un esempio d\'uso.</p><p>Poi i <strong>bonus</strong>: tre moduli con un valore in euro (€497 ciascuno) e una <strong>scadenza</strong> ("Solo candidandoti entro il 2 Dicembre"). Danno un motivo per prenotare adesso e non "la settimana prossima".</p>',
+      rule: 'Componenti concrete, non promesse. Bonus con valore e scadenza veri.',
+      tpl: '<em>[Componente]</em> — <em>[come funziona, con un esempio]</em> × 3<br>Solo candidandoti entro il <em>[data]</em>: <em>[bonus]</em> (<em>€[valore]</em>) × 3',
+      note: 'La scadenza va aggiornata davvero: una data scaduta in pagina brucia la fiducia.'
+    },
+    percorso: {
+      sub: 'Cosa succede dopo il click',
+      body: '<p>Sei step: Discovery Call → Valutazione → Approvazione → Onboarding → Audit Call → MENTOR. Toglie la paura di "cosa mi succede se prenoto" e ripete che <strong>non entrano tutti</strong> ("Non lavoriamo con tutti, MENTOR ha requisiti specifici").</p><p>La selezione rende l\'offerta più desiderabile e prepara la persona a una call di valutazione, non a una vendita.</p>',
+      rule: 'Mostra ogni passaggio, e dichiara che c\'è una selezione.',
+      tpl: '<em>[Call]</em> → <em>[valutazione]</em> → <em>[approvazione]</em> → <em>[inizio]</em> → …<br>Ogni step: nome + una frase su cosa succede.',
+      note: ''
+    },
+    casi: {
+      sub: 'Storie con un prima e un dopo',
+      body: '<p>Sette casi studio, tutti con la stessa struttura: <strong>titolo con il risultato</strong> ("Da €50 a €5.000/day in Ad Spend"), <strong>prima di Mentor</strong>, <strong>in Mentor abbiamo costruito</strong> (3 punti), <strong>oggi</strong>.</p><p>Poi il Wall of Love: oltre 25 screenshot di messaggi reali. I casi convincono con la logica, gli screenshot con la quantità. Subito dopo, "Unisciti a Loro".</p>',
+      rule: 'Ogni caso: risultato nel titolo, prima, cosa avete fatto, oggi.',
+      tpl: '<em>[NOME]</em>: da "<em>[prima]</em>" a <em>[risultato]</em><br>Prima: <em>[situazione]</em> · Abbiamo costruito: <em>[3 punti]</em> · Oggi: <em>[nuova situazione]</em>',
+      note: ''
+    },
+    perchi: {
+      sub: 'Il filtro dichiarato',
+      body: '<p>Cinque punti "È perfetto per te se" e cinque "NON fa per te se". Il secondo elenco è quello che conta: esclude chi cerca un videocorso, la "pillola magica" o il trucco segreto.</p><p>Meno call con persone fuori target, e chi resta si sente scelto.</p>',
+      rule: 'Scrivi chi NON vuoi in call, con la stessa cura di chi vuoi.',
+      tpl: 'È perfetto per te se: <em>[livello]</em>, <em>[obiettivo]</em>, <em>[frustrazione]</em>…<br>NON fa per te se: <em>[cerchi scorciatoie]</em>, <em>[non vuoi applicare]</em>…',
+      note: ''
+    },
+    lettera: {
+      sub: 'La storia che porta al servizio',
+      body: '<p>"Chi Sono Io? E perché dovresti ascoltarmi?" con i numeri, poi <strong>la lettera</strong>: Settembre 2010, 15 anni, la prima mail sul dropshipping, il primo iPod da 30€, sette anni di errori, Crescere Digitale nel 2018, la nascita di MENTOR.</p><p>La lettera fa una cosa che nessun altro blocco fa: dice "ero esattamente dove sei tu adesso". Chiude con il bottone e un <strong>P.S.</strong> che riprende l\'iPod e lo lega alla Discovery Call.</p>',
+      rule: 'Racconta da dove parti, non solo dove sei arrivato. Chiudi con un P.S. che porta alla call.',
+      tpl: '<em>[Data e momento di inizio]</em>… <em>[oggetto simbolo]</em>… <em>[anni di difficoltà]</em>… <em>[svolta]</em>… per questo ho creato <em>[NOME]</em>.<br>P.S. <em>[ritorno all\'oggetto simbolo]</em>. Il tuo passo è <em>[la call]</em>.',
+      note: ''
+    },
+    faq: {
+      sub: 'Le obiezioni vere',
+      body: '<p>Otto domande, chiuse di default, che sono le obiezioni che emergono in call: cosa succede dentro, quanto dura (almeno 3 mesi), <strong>perché non esponete il prezzo</strong>, differenza da una consulenza one-shot, se servono già clienti, chi ti segue, quanto tempo serve (3-4 ore a settimana), e se non ottengo risultati.</p><p>Il prezzo non è in pagina: la FAQ spiega perché e rimanda alla call.</p>',
+      rule: 'Usa le domande che senti davvero in call, con la risposta che daresti a voce.',
+      tpl: '<em>[Domanda sentita in call]</em>?<br><em>[Risposta breve + un dettaglio concreto: numero, durata, esempio]</em>',
+      note: ''
+    },
+    finale: {
+      sub: 'Una domanda secca, l\'ultimo bottone',
+      body: '<p>"Improvvisi o vuoi Crescere Davvero?": una scelta tra due strade, una delle quali è ovviamente sbagliata. Una frase di posizionamento e l\'ultimo bottone.</p><p>In basso a sinistra compaiono le <strong>notifiche</strong> "Marco C. si è candidato per MENTOR! · 2 min fa · Verificato", e un bottone fisso "Accedi a MENTOR". Footer con ragione sociale, P.IVA e Privacy Policy.</p>',
+      rule: 'Chiudi con una domanda a due risposte e il bottone. Nessun link che porta altrove.',
+      tpl: '<em>[Stato attuale]</em> o vuoi <em>[stato desiderato]</em>?<br><em>[NOME]</em> è <em>[frase di posizionamento]</em>.<br>[<em>Prenota la Discovery Call</em>]',
+      note: 'Le notifiche devono mostrare candidature vere: inventate sono scorrette e, se scoperte, distruggono la fiducia.'
+    }
+  };
+
+  const pad = n => String(n).padStart(2, '0');
+
+  // Parte 02: pagina dissezionata
+  let rows = '';
+  BLOCKS.forEach((b, i) => {
+    const right = i % 2 === 1;
+    const first = i === 0 ? ' first' : '';
+    const callout = `<div class="callout"><b>${pad(i + 1)} · ${b.name}</b><span>${b.note}</span></div>`;
+    rows += `<div class="drow">
+      <div class="annot left">${right ? '' : callout}</div>
+      <div class="lblock mk${first}"><a class="num${right ? ' r' : ''}" href="#blocco-${b.id}" aria-label="Vai al blocco ${i + 1}">${pad(i + 1)}</a>${b.html}</div>
+      <div class="annot right">${right ? callout : ''}</div>
+    </div>`;
+  });
+  rows += `<div class="drow"><div class="annot left"></div><div class="lblock mk last">${FOOTER}</div><div class="annot right"></div></div>`;
+  document.getElementById('dissect').innerHTML = rows;
+
+  // Parte 03: blocchi esplosi
+  document.getElementById('explode').innerHTML = BLOCKS.map((b, i) => {
+    const e = EXPLAIN[b.id];
+    return `<div class="ex-row" id="blocco-${b.id}">
+      <div class="ex-body">
+        <div class="ex-num">BLOCCO ${pad(i + 1)}</div>
+        <h3 class="ex-title">${b.name}</h3>
+        <div class="ex-sub">${e.sub}</div>
+        ${e.body}
+        <div class="rule"><b>Regola</b><span>${e.rule}</span></div>
+      </div>
+      <div>
+        <div class="demo mk">${b.html}</div>
+        <div class="tpl"><small>Schema da riempire</small>${e.tpl}</div>
+        ${e.note ? `<p class="tpl-note">${e.note}</p>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Copia prompt
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    const text = document.getElementById('prompt').innerText;
+    const done = () => { this.textContent = 'Copiato ✓'; setTimeout(() => this.textContent = 'Copia il prompt', 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
+    else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+</script>
+</body>
+</html>
